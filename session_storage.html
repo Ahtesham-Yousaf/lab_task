@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Storage Demo - Task 4 & 5</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f0f8ff;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .storage-selector {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .storage-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        #localStorageBtn {
+            background-color: #2ecc71;
+            color: white;
+        }
+        #sessionStorageBtn {
+            background-color: #e74c3c;
+            color: white;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #34495e;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #bdc3c7;
+            border-radius: 4px;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        #saveBtn {
+            background-color: #3498db;
+            color: white;
+        }
+        #viewBtn {
+            background-color: #9b59b6;
+            color: white;
+        }
+        .note {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .local-note {
+            background-color: #d4efdf;
+            border-left: 4px solid #27ae60;
+        }
+        .session-note {
+            background-color: #fadbd8;
+            border-left: 4px solid #e74c3c;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Web Storage Demo - Tasks 4 & 5</h1>
+        
+        <div class="storage-selector">
+            <button class="storage-btn" id="localStorageBtn">LocalStorage Mode</button>
+            <button class="storage-btn" id="sessionStorageBtn">SessionStorage Mode</button>
+        </div>
+        
+        <div id="localStorageMode">
+            <h2 style="color: #27ae60;">Task 4: LocalStorage</h2>
+            <p>Save information persistently (survives browser restart)</p>
+            
+            <div class="form-group">
+                <label for="firstNameLocal">First Name:</label>
+                <input type="text" id="firstNameLocal" placeholder="Enter first name">
+            </div>
+            
+            <div class="form-group">
+                <label for="surnameLocal">Surname:</label>
+                <input type="text" id="surnameLocal" placeholder="Enter surname">
+            </div>
+            
+            <div class="button-group">
+                <button id="saveLocalBtn" onclick="saveToLocalStorage()">Save to LocalStorage</button>
+                <button id="viewLocalBtn" onclick="window.location.href='result.html?type=local'">
+                    View LocalStorage Data
+                </button>
+            </div>
+            
+            <div class="note local-note">
+                <strong>LocalStorage Features:</strong>
+                <ul>
+                    <li>Data persists after browser is closed</li>
+                    <li>Data is shared across tabs/windows</li>
+                    <li>Storage limit: ~5-10MB</li>
+                    <li>Great for user preferences/settings</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div id="sessionStorageMode" class="hidden">
+            <h2 style="color: #e74c3c;">Task 5: SessionStorage</h2>
+            <p>Save information temporarily (lost when browser closes)</p>
+            
+            <div class="form-group">
+                <label for="firstNameSession">First Name:</label>
+                <input type="text" id="firstNameSession" placeholder="Enter first name">
+            </div>
+            
+            <div class="form-group">
+                <label for="surnameSession">Surname:</label>
+                <input type="text" id="surnameSession" placeholder="Enter surname">
+            </div>
+            
+            <div class="button-group">
+                <button id="saveSessionBtn" onclick="saveToSessionStorage()">Save to SessionStorage</button>
+                <button id="viewSessionBtn" onclick="window.location.href='session_result.html?type=session'">
+                    View SessionStorage Data
+                </button>
+            </div>
+            
+            <div class="note session-note">
+                <strong>SessionStorage Features:</strong>
+                <ul>
+                    <li>Data lost when browser/tab closes</li>
+                    <li>Data is tab-specific (not shared)</li>
+                    <li>Storage limit: ~5-10MB</li>
+                    <li>Great for temporary data/sessions</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mode switching
+        document.getElementById('localStorageBtn').addEventListener('click', function() {
+            document.getElementById('localStorageMode').classList.remove('hidden');
+            document.getElementById('sessionStorageMode').classList.add('hidden');
+            this.style.backgroundColor = '#2ecc71';
+            document.getElementById('sessionStorageBtn').style.backgroundColor = '#95a5a6';
+        });
+        
+        document.getElementById('sessionStorageBtn').addEventListener('click', function() {
+            document.getElementById('sessionStorageMode').classList.remove('hidden');
+            document.getElementById('localStorageMode').classList.add('hidden');
+            this.style.backgroundColor = '#e74c3c';
+            document.getElementById('localStorageBtn').style.backgroundColor = '#95a5a6';
+        });
+        
+        // Initialize - show localStorage by default
+        document.getElementById('localStorageBtn').style.backgroundColor = '#2ecc71';
+        document.getElementById('sessionStorageBtn').style.backgroundColor = '#95a5a6';
+        
+        // Load existing data if available
+        window.onload = function() {
+            // Load localStorage data
+            const localFirstName = localStorage.getItem('firstName');
+            const localSurname = localStorage.getItem('surname');
+            if (localFirstName) document.getElementById('firstNameLocal').value = localFirstName;
+            if (localSurname) document.getElementById('surnameLocal').value = localSurname;
+            
+            // Load sessionStorage data
+            const sessionFirstName = sessionStorage.getItem('firstName');
+            const sessionSurname = sessionStorage.getItem('surname');
+            if (sessionFirstName) document.getElementById('firstNameSession').value = sessionFirstName;
+            if (sessionSurname) document.getElementById('surnameSession').value = sessionSurname;
+        };
+        
+        // LocalStorage function (Task 4)
+        function saveToLocalStorage() {
+            const firstName = document.getElementById('firstNameLocal').value;
+            const surname = document.getElementById('surnameLocal').value;
+            
+            if (!firstName || !surname) {
+                alert('Please enter both first name and surname');
+                return;
+            }
+            
+            localStorage.setItem('firstName', firstName);
+            localStorage.setItem('surname', surname);
+            
+            alert(`Saved to LocalStorage:\n${firstName} ${surname}\n\nThis will persist even after closing browser.`);
+            
+            // Optional: redirect to result page
+            // window.location.href = 'result.html?type=local';
+        }
+        
+        // SessionStorage function (Task 5)
+        function saveToSessionStorage() {
+            const firstName = document.getElementById('firstNameSession').value;
+            const surname = document.getElementById('surnameSession').value;
+            
+            if (!firstName || !surname) {
+                alert('Please enter both first name and surname');
+                return;
+            }
+            
+            sessionStorage.setItem('firstName', firstName);
+            sessionStorage.setItem('surname', surname);
+            
+            alert(`Saved to SessionStorage:\n${firstName} ${surname}\n\nThis will be lost when you close the browser.`);
+            
+            // Optional: redirect to result page
+            // window.location.href = 'result.html?type=session';
+        }
+    </script>
+</body>
+</html>

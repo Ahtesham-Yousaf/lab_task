@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalStorage Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        #saveBtn {
+            background-color: #4CAF50;
+            color: white;
+        }
+        #saveBtn:hover {
+            background-color: #45a049;
+        }
+        #viewBtn {
+            background-color: #2196F3;
+            color: white;
+        }
+        #viewBtn:hover {
+            background-color: #0b7dda;
+        }
+        .note {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #fffde7;
+            border-left: 4px solid #ffeb3b;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>LocalStorage Demo</h1>
+        <p>Enter your information to save it in localStorage:</p>
+        
+        <div class="form-group">
+            <label for="firstName">First Name:</label>
+            <input type="text" id="firstName" placeholder="Enter your first name">
+        </div>
+        
+        <div class="form-group">
+            <label for="surname">Surname:</label>
+            <input type="text" id="surname" placeholder="Enter your surname">
+        </div>
+        
+        <div class="button-group">
+            <button id="saveBtn" onclick="saveToLocalStorage()">Save Information</button>
+            <button id="viewBtn" onclick="window.location.href='Result.html'">View Saved Information</button>
+        </div>
+        
+        <div class="note">
+            <strong>Note:</strong> localStorage persists even after closing the browser. 
+            You can close and reopen result.html to see the saved data.
+        </div>
+    </div>
+
+    <script>
+        function saveToLocalStorage() {
+            // Get values from input fields
+            const firstName = document.getElementById('firstName').value;
+            const surname = document.getElementById('surname').value;
+            
+            // Validate inputs
+            if (!firstName.trim() || !surname.trim()) {
+                alert('Please enter both first name and surname');
+                return;
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('firstName', firstName);
+            localStorage.setItem('surname', surname);
+            
+            // Show success message
+            alert(`Information saved to localStorage!\nName: ${firstName} ${surname}`);
+            
+            // Redirect to result page
+            window.location.href = 'result.html';
+        }
+        
+        // Optional: Load existing data if available
+        window.onload = function() {
+            const savedFirstName = localStorage.getItem('firstName');
+            const savedSurname = localStorage.getItem('surname');
+            
+            if (savedFirstName) {
+                document.getElementById('firstName').value = savedFirstName;
+            }
+            if (savedSurname) {
+                document.getElementById('surname').value = savedSurname;
+            }
+        };
+    </script>
+</body>
+</html>

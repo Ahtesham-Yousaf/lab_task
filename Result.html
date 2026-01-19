@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Saved Information</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .info-display {
+            background-color: #e8f5e9;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #4CAF50;
+        }
+        .info-item {
+            margin: 10px 0;
+            font-size: 18px;
+        }
+        .info-label {
+            font-weight: bold;
+            color: #555;
+        }
+        .info-value {
+            color: #333;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        #clearBtn {
+            background-color: #f44336;
+            color: white;
+        }
+        #clearBtn:hover {
+            background-color: #d32f2f;
+        }
+        #backBtn {
+            background-color: #607d8b;
+            color: white;
+        }
+        #backBtn:hover {
+            background-color: #455a64;
+        }
+        .empty-message {
+            color: #f44336;
+            font-style: italic;
+            padding: 20px;
+            background-color: #ffebee;
+            border-radius: 5px;
+        }
+        .note {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196F3;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Saved Information from localStorage</h1>
+        
+        <div id="infoContainer">
+            <!-- Information will be displayed here by JavaScript -->
+        </div>
+        
+        <div class="button-group">
+            <button id="clearBtn" onclick="clearLocalStorage()">Clear Information</button>
+            <button id="backBtn" onclick="window.location.href='localStorage_task4.html'">Go Back</button>
+        </div>
+        
+        <div class="note">
+            <strong>Note:</strong> 
+            <ul>
+                <li>Click "Clear Information" to remove data from localStorage</li>
+                <li>Close and reopen this page to verify localStorage persistence</li>
+                <li>Check localStorage in Developer Tools (F12 → Application tab)</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Display stored information
+        function displayStoredInfo() {
+            const container = document.getElementById('infoContainer');
+            const firstName = localStorage.getItem('firstName');
+            const surname = localStorage.getItem('surname');
+            
+            if (firstName && surname) {
+                container.innerHTML = `
+                    <div class="info-display">
+                        <div class="info-item">
+                            <span class="info-label">First Name:</span>
+                            <span class="info-value">${firstName}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Surname:</span>
+                            <span class="info-value">${surname}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Full Name:</span>
+                            <span class="info-value">${firstName} ${surname}</span>
+                        </div>
+                    </div>
+                    <p>✅ Data successfully retrieved from localStorage</p>
+                `;
+            } else {
+                container.innerHTML = `
+                    <div class="empty-message">
+                        <p>⚠️ No information found in localStorage.</p>
+                        <p>Please go back and save some information first.</p>
+                    </div>
+                `;
+                
+                // Disable clear button if no data
+                document.getElementById('clearBtn').disabled = true;
+                document.getElementById('clearBtn').style.backgroundColor = '#cccccc';
+            }
+        }
+        
+        // Clear localStorage
+        function clearLocalStorage() {
+            if (confirm('Are you sure you want to clear all saved information from localStorage?')) {
+                localStorage.removeItem('firstName');
+                localStorage.removeItem('surname');
+                
+                // Show confirmation
+                alert('Information cleared from localStorage!');
+                
+                // Refresh the display
+                displayStoredInfo();
+            }
+        }
+        
+        // Initialize on page load
+        window.onload = displayStoredInfo;
+    </script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Stored Information</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            padding-bottom: 10px;
+        }
+        .storage-indicator {
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .local-storage {
+            background-color: #d4efdf;
+            color: #27ae60;
+            border: 2px solid #27ae60;
+        }
+        .session-storage {
+            background-color: #fadbd8;
+            color: #e74c3c;
+            border: 2px solid #e74c3c;
+        }
+        .info-display {
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            background-color: #f8f9fa;
+        }
+        .info-item {
+            margin: 15px 0;
+            padding: 10px;
+            background-color: white;
+            border-radius: 4px;
+            border-left: 4px solid #3498db;
+        }
+        .label {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .value {
+            color: #34495e;
+            font-size: 18px;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin: 30px 0;
+        }
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        #clearBtn {
+            background-color: #e74c3c;
+            color: white;
+        }
+        #clearBtn:hover {
+            background-color: #c0392b;
+        }
+        #backBtn {
+            background-color: #3498db;
+            color: white;
+        }
+        #backBtn:hover {
+            background-color: #2980b9;
+        }
+        #testBtn {
+            background-color: #2ecc71;
+            color: white;
+        }
+        #testBtn:hover {
+            background-color: #27ae60;
+        }
+        .empty-message {
+            padding: 20px;
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 5px;
+            color: #856404;
+            text-align: center;
+        }
+        .instructions {
+            background-color: #e8f6f3;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        .test-instructions {
+            background-color: #fef9e7;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>View Stored Information</h1>
+        
+        <div id="storageIndicator" class="storage-indicator">
+            <!-- Will be filled by JavaScript -->
+        </div>
+        
+        <div id="infoContainer">
+            <!-- Information will be displayed here -->
+        </div>
+        
+        <div class="button-group">
+            <button id="clearBtn" onclick="clearStorage()">Clear Information</button>
+            <button id="backBtn" onclick="goBack()">Go Back to Input</button>
+            <button id="testBtn" onclick="testPersistence()">Test Persistence</button>
+        </div>
+        
+        <div class="instructions" id="persistenceInstructions">
+            <!-- Instructions will be filled by JavaScript -->
+        </div>
+        
+        <div class="test-instructions">
+            <strong>Testing Instructions:</strong>
+            <ul>
+                <li>Click "Test Persistence" then close and reopen browser</li>
+                <li><strong>LocalStorage:</strong> Data should still be there</li>
+                <li><strong>SessionStorage:</strong> Data should be gone</li>
+                <li>Check Developer Tools (F12 → Application → Storage)</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Check URL parameter to determine storage type
+        const urlParams = new URLSearchParams(window.location.search);
+        const storageType = urlParams.get('type') || 'local';
+        
+        // Display storage indicator
+        const storageIndicator = document.getElementById('storageIndicator');
+        if (storageType === 'session') {
+            storageIndicator.className = 'storage-indicator session-storage';
+            storageIndicator.innerHTML = '📋 Viewing: <strong>SessionStorage</strong> (Temporary - lost on browser close)';
+        } else {
+            storageIndicator.className = 'storage-indicator local-storage';
+            storageIndicator.innerHTML = '💾 Viewing: <strong>LocalStorage</strong> (Persistent - survives browser restart)';
+        }
+        
+        // Function to get data from appropriate storage
+        function getStoredData() {
+            if (storageType === 'session') {
+                return {
+                    firstName: sessionStorage.getItem('firstName'),
+                    surname: sessionStorage.getItem('surname'),
+                    type: 'session'
+                };
+            } else {
+                return {
+                    firstName: localStorage.getItem('firstName'),
+                    surname: localStorage.getItem('surname'),
+                    type: 'local'
+                };
+            }
+        }
+        
+        // Display stored information
+        function displayStoredInfo() {
+            const container = document.getElementById('infoContainer');
+            const data = getStoredData();
+            const instructions = document.getElementById('persistenceInstructions');
+            
+            if (data.firstName && data.surname) {
+                container.innerHTML = `
+                    <div class="info-display">
+                        <div class="info-item">
+                            <span class="label">First Name:</span><br>
+                            <span class="value">${data.firstName}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Surname:</span><br>
+                            <span class="value">${data.surname}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Full Name:</span><br>
+                            <span class="value">${data.firstName} ${data.surname}</span>
+                        </div>
+                    </div>
+                    <p style="text-align: center; color: #27ae60;">✅ Successfully retrieved from ${data.type === 'session' ? 'SessionStorage' : 'LocalStorage'}</p>
+                `;
+                
+                // Update instructions based on storage type
+                if (data.type === 'session') {
+                    instructions.innerHTML = `
+                        <strong>SessionStorage Test:</strong>
+                        <ol>
+                            <li>Close this browser tab/window completely</li>
+                            <li>Reopen this page (${window.location.href})</li>
+                            <li>The data should be <strong>gone</strong> because sessionStorage clears on close</li>
+                        </ol>
+                    `;
+                } else {
+                    instructions.innerHTML = `
+                        <strong>LocalStorage Test:</strong>
+                        <ol>
+                            <li>Close this browser tab/window completely</li>
+                            <li>Reopen this page (${window.location.href})</li>
+                            <li>The data should <strong>still be here</strong> because localStorage persists</li>
+                        </ol>
+                    `;
+                }
+            } else {
+                container.innerHTML = `
+                    <div class="empty-message">
+                        <h3>⚠️ No Information Found</h3>
+                        <p>No data found in ${storageType === 'session' ? 'SessionStorage' : 'LocalStorage'}</p>
+                        <p>Please go back and save some information first.</p>
+                    </div>
+                `;
+                document.getElementById('clearBtn').disabled = true;
+                document.getElementById('clearBtn').style.backgroundColor = '#95a5a6';
+            }
+        }
+        
+        // Clear storage
+        function clearStorage() {
+            const data = getStoredData();
+            const storageName = data.type === 'session' ? 'SessionStorage' : 'LocalStorage';
+            
+            if (confirm(`Are you sure you want to clear data from ${storageName}?`)) {
+                if (data.type === 'session') {
+                    sessionStorage.removeItem('firstName');
+                    sessionStorage.removeItem('surname');
+                } else {
+                    localStorage.removeItem('firstName');
+                    localStorage.removeItem('surname');
+                }
+                
+                alert(`Data cleared from ${storageName}!`);
+                displayStoredInfo();
+            }
+        }
+        
+        // Go back to input page
+        function goBack() {
+            window.location.href = 'localStorage_task4.html';
+        }
+        
+        // Test persistence
+        function testPersistence() {
+            const data = getStoredData();
+            
+            if (data.type === 'session') {
+                alert('🔴 SESSIONSTORAGE TEST:\n\n1. Close this browser tab/window\n2. Reopen result.html\n3. Data will be GONE (cleared on close)\n\nThis demonstrates temporary storage.');
+            } else {
+                alert('🟢 LOCALSTORAGE TEST:\n\n1. Close this browser tab/window\n2. Reopen result.html\n3. Data will STILL BE HERE (persists)\n\nThis demonstrates permanent storage.');
+            }
+        }
+        
+        // Initialize on page load
+        window.onload = displayStoredInfo;
+    </script>
+</body>
+</html>
